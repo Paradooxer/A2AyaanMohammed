@@ -4,12 +4,11 @@ package com.example.a2ayaanmohammed.controller;
 
 import com.example.a2ayaanmohammed.model.Movie;
 import com.example.a2ayaanmohammed.service.MovieService;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class movieController {
@@ -36,21 +35,22 @@ public class movieController {
     }
 
     @PostMapping("/movies/save")
-    public String saveMovies(@ModelAttribute("movie") Movie movie){
+    public String saveMovies(@Valid @ModelAttribute("movie") Movie movie, BindingResult bindingResult){
+        if (bindingResult.hasErrors()) return "movie-form";
         movieService.saveMovie(movie);
         return "redirect:/movies";
     }
 
-    @GetMapping("/movies/edit/{id}")
-    public String ShowEditMovieForm(@PathVariable int id, Model model){
+    @GetMapping("/movies/edit")
+    public String ShowEditMovieForm(@RequestParam int id, Model model){
         Movie movie = movieService.getMovieById(id);
         if (movie==null) return "redirect:/movies";
         model.addAttribute("movie", movie);
         return "movie-form";
     }
 
-    @GetMapping("/movies/delete/{id}")
-    public String deleteMovie(@PathVariable int id){
+    @GetMapping("/movies/delete")
+    public String deleteMovie(@RequestParam int id){
         movieService.deleteMovie(id);
         return "redirect:/movies";
     }
