@@ -6,22 +6,38 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class Movie {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
+
+    @NotBlank(message = "Title cannot be empty")
     private String title;
+
+    @NotBlank(message = "Genre cannot be empty")
     private String genre;
+
+    @Min(value = 1900, message = "Release year cannot be before 1900")
     private int releaseYear;
-    private String rating;
+
+    @Min(value = 0, message = "Rating cannot be negative")
+    @Max(value = 10, message = "Rating cannot be more than 10")
+    private double rating;
+
+    @NotBlank(message = "Director cannot be empty")
     private String director;
+
+    @Min(value = 1, message = "Duration must at least be 1 minute long")
     private int durationMinutes;
 
     public Movie() {}
 
-    public Movie(String title, String genre, int releaseYear, String rating, String director, int durationMinutes) {
+    public Movie(String title, String genre, int releaseYear, double rating, String director, int durationMinutes) {
         this.title = title;
         this.genre = genre;
         this.releaseYear = releaseYear;
@@ -62,11 +78,11 @@ public class Movie {
         this.releaseYear = releaseYear;
     }
 
-    public String getRating() {
+    public double getRating() {
         return rating;
     }
 
-    public void setRating(String rating) {
+    public void setRating(double rating) {
         this.rating = rating;
     }
 

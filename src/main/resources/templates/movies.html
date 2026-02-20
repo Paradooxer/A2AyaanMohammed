@@ -23,6 +23,7 @@
         <th>Title</th>
         <th>Genre</th>
         <th>Year</th>
+        <th>Rating</th>
         <th>Actions</th>
     </tr>
     </thead>
@@ -32,6 +33,7 @@
         <td th:text="${m.title}"></td>
         <td th:text="${m.genre}"></td>
         <td th:text="${m.releaseYear}"></td>
+        <td th:text="${m.rating}"></td>
         <td>
             <a th:href="@{'/movies/edit/' + ${m.id}}" class="btn btn-warning">Edit</a>
             <a th:href="@{'/movies/delete/' + ${m.id}}" class="btn btn-danger">Delete</a>
