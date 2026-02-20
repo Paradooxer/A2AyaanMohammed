@@ -18,7 +18,7 @@ public class MovieService {
         return repo.findAll();
     }
     public Movie getMovieById(int id){
-        return repo.findById(id).get();
+        return repo.findById(id).orElse(null);
     }
     public Movie saveMovie(Movie movie){
         return repo.save(movie);
