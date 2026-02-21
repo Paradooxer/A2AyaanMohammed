@@ -23,9 +23,19 @@ public class movieController {
     }
 
     @GetMapping("/movies")
-    public String listMovies(Model model){
-        model.addAttribute("movies", movieService.getAllMovies());
+    public String listMovies(@RequestParam(required = false) String searchType,
+                             @RequestParam(required = false) String keyword
+                             ,Model model){
+        model.addAttribute("movies", movieService.searchMovie(searchType, keyword));
         return "movies";
+    }
+
+    @GetMapping("/movies/details")
+    public String showMovieDetail(@RequestParam int id, Model model){
+        Movie movie = movieService.getMovieById(id);
+        if (movie==null) return "redirect:/movies";
+        model.addAttribute("movie", movie);
+        return "details";
     }
 
     @GetMapping("/movies/add")

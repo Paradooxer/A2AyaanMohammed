@@ -26,4 +26,16 @@ public class MovieService {
     public void deleteMovie(int id){
         repo.deleteById(id);
     }
+
+    public List<Movie> searchMovie(String searchType, String keyword) {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return getAllMovies();
+        }
+        if ("genre".equalsIgnoreCase(searchType)) {
+            return repo.findByGenreContainingIgnoreCase(keyword);
+        }
+        else {
+            return repo.findByTitleContainingIgnoreCase(keyword);
+        }
+    }
 }
